@@ -6,12 +6,8 @@
 // ====================================================================================================================
 
 // Load Feature collection from directory
-// var point = ee.Geometry.Point(35.993846, 0.482133);
-var baringo = ee.FeatureCollection("projects/web-gis-261206/assets/baringo_county");
-var aoiPoly = ee.FeatureCollection("projects/web-gis-261206/assets/baringo_clipper");
-var LakeBaringo = ee.FeatureCollection("projects/web-gis-261206/assets/Lake_Baringo");
-// var trainingPolygons = ee.FeatureCollection("projects/web-gis-261206/assets/prosopis_training_polygons");
-var aoi = ee.FeatureCollection("projects/web-gis-261206/assets/baringo_clipper_small");
+var aoi = ee.FeatureCollection("projects/ee-user/assets/clipper");
+// var trainingPolygons = ee.FeatureCollection("projects/ee-user/assets/training_polygons");
 
 // Define polygon style
 // var aoistyle = {color: '#434343', width: 3, fillColor: '#00000000'};
@@ -70,13 +66,14 @@ var s2Composite = s2.select(bands)
 Map.addLayer(s2Composite, {bands: ['B8', 'B4', 'B3'], min: 0.0, max: 2000}, 'S2 Composite');
 
 // Merge featureCollections
+// NB: Both "Prosopis" and "nonProsopis" features were directly digitized in GEE
 var trainingSamples = prosopis.merge(nonProsopis);
 
 // Export the FeatureCollection to assets
 // Export.table.toAsset({
 //   collection: trainingSamples,
 //   description: 'prosopis_training_samples',
-//   assetId: 'projects/web-gis-261206/assets/prosopis_training_samples_updated'
+//   assetId: 'projects/ee-user/assets/prosopis_training_samples_updated'
 // });
 
 // Sample bands
@@ -159,7 +156,6 @@ Map.centerObject(aoi, 10);
 // Map.addLayer(trainingPolygons, {}, 'trainingPolygons');
 // Map.addLayer(painted,{min:0,max:1,palette:['red', 'green']}, 'PaintedPoly');
 // Map.addLayer(savi, {min:0.0, max:0.5, palette:['#8bc4f9', '#c9995c', '#c7d270','#8add60','#097210']}, 'savi');
-// Map.addLayer(psscene, {min: 0, max: 2000, bands:['b8', 'b4', 'b3']}, 'psscene Image');
 
 //////////////////////////////////////////////////////////////////
 
